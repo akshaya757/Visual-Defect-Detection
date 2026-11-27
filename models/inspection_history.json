@@ -1,0 +1,127 @@
+{
+  "total_inspected": 12,
+  "normal_count": 3,
+  "defected_count": 9,
+  "recent": [
+    {
+      "timestamp": "2026-11-27 13:45:00",
+      "filename": "8599d59ebb_003.png",
+      "original_name": "003.png",
+      "label": "DEFECTED",
+      "score": 0.912817,
+      "mse_score": 0.00276,
+      "threshold": 0.528987,
+      "confidence": 99.4
+    },
+    {
+      "timestamp": "2026-11-26 22:34:24",
+      "filename": "7b17f4a899_005.png",
+      "original_name": "005.png",
+      "label": "DEFECTED",
+      "score": 0.794338,
+      "mse_score": 0.002924,
+      "threshold": 0.528987,
+      "confidence": 97.5
+    },
+    {
+      "timestamp": "2026-11-26 22:34:12",
+      "filename": "9115ac23f2_002.png",
+      "original_name": "002.png",
+      "label": "DEFECTED",
+      "score": 0.543502,
+      "mse_score": 0.001168,
+      "threshold": 0.528987,
+      "confidence": 55.0
+    },
+    {
+      "timestamp": "2026-11-26 22:28:29",
+      "filename": "0f73dc37b4_006.png",
+      "original_name": "006.png",
+      "label": "NORMAL",
+      "score": 0.459523,
+      "mse_score": 0.001168,
+      "threshold": 0.528987,
+      "confidence": 72.5
+    },
+    {
+      "timestamp": "2026-11-26 22:28:17",
+      "filename": "6fedf53541_017.png",
+      "original_name": "017.png",
+      "label": "DEFECTED",
+      "score": 0.928908,
+      "mse_score": 0.003017,
+      "threshold": 0.528987,
+      "confidence": 99.5
+    },
+    {
+      "timestamp": "2026-11-25 23:02:43",
+      "filename": "4f270434fa_003.png",
+      "original_name": "003.png",
+      "label": "NORMAL",
+      "score": 0.474109,
+      "mse_score": 0.000925,
+      "threshold": 0.528987,
+      "confidence": 68.2
+    },
+    {
+      "timestamp": "2026-11-25 23:02:26",
+      "filename": "b8566caf5f_004.png",
+      "original_name": "004.png",
+      "label": "DEFECTED",
+      "score": 0.692437,
+      "mse_score": 0.001448,
+      "threshold": 0.528987,
+      "confidence": 90.7
+    },
+    {
+      "timestamp": "2026-11-25 19:11:14",
+      "filename": "a90da32878_018.png",
+      "original_name": "018.png",
+      "label": "DEFECTED",
+      "score": 0.818715,
+      "mse_score": 0.002858,
+      "threshold": 0.528987,
+      "confidence": 98.2
+    },
+    {
+      "timestamp": "2026-11-25 00:13:38",
+      "filename": "e44ffd4c4e_021.png",
+      "original_name": "021.png",
+      "label": "DEFECTED",
+      "score": 0.826638,
+      "mse_score": 0.001626,
+      "threshold": 0.528987,
+      "confidence": 98.4
+    },
+    {
+      "timestamp": "2026-11-25 00:13:29",
+      "filename": "7ca04d1514_000.png",
+      "original_name": "000.png",
+      "label": "DEFECTED",
+      "score": 0.75328,
+      "mse_score": 0.001778,
+      "threshold": 0.528987,
+      "confidence": 95.7
+    },
+    {
+      "timestamp": "2026-11-25 00:13:19",
+      "filename": "c94eb94cb7_004.png",
+      "original_name": "004.png",
+      "label": "DEFECTED",
+      "score": 0.692437,
+      "mse_score": 0.001448,
+      "threshold": 0.528987,
+      "confidence": 90.7
+    },
+    {
+      "timestamp": "2026-11-25 00:13:05",
+      "filename": "0fc082da51_004.png",
+      "original_name": "004.png",
+      "label": "NORMAL",
+      "score": 0.294719,
+      "mse_score": 0.000914,
+      "threshold": 0.528987,
+      "confidence": 96.2
+    }
+  ]
+}

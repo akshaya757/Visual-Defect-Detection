@@ -1,0 +1,11 @@
+
+.venv/
+__pycache__/
+*.pyc
+.idea/
+.DS_Store
+dataset/
+uploads/*
+!uploads/.gitkeep
+
+backup_original/

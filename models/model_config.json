@@ -1,0 +1,19 @@
+{
+  "architecture": "BottleAutoencoder",
+  "latent_channels": 16,
+  "image_size": [
+    128,
+    128
+  ],
+  "epochs": 80,
+  "train_count": 167,
+  "val_count": 42,
+  "best_val_loss": 0.040671,
+  "threshold": 0.528987,
+  "threshold_method": "95th percentile of validation normal scores",
+  "val_score_mean": 0.422319,
+  "val_score_std": 0.078796,
+  "val_score_min": 0.243345,
+  "val_score_max": 0.54624,
+  "val_mse_mean": 0.000914
+}

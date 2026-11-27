@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual Defect Detection System | Industrial AI Quality Control</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Top Bar -->
+    <header class="mobile-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </div>
+        <span class="brand-title">Visual Defect Detection</span>
+      </div>
+      <button type="button" id="sidebarToggle" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </header>
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- Sidebar Navigation (5 Main Sections) -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Visual Defect Detection</div>
+          <div class="brand-subtitle">Manufacturing QA Console</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-section="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9" rx="1" />
+            <rect x="14" y="3" width="7" height="5" rx="1" />
+            <rect x="14" y="12" width="7" height="9" rx="1" />
+            <rect x="3" y="16" width="7" height="5" rx="1" />
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="nav-item" data-section="inspect">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <span>Image Inspection</span>
+        </button>
+
+        <button type="button" class="nav-item" data-section="performance">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20V10" />
+            <path d="M18 20V4" />
+            <path d="M6 20v-4" />
+          </svg>
+          <span>Model Performance</span>
+        </button>
+
+        <button type="button" class="nav-item" data-section="analytics">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+          </svg>
+          <span>Model Analytics</span>
+        </button>
+
+        <button type="button" class="nav-item" data-section="about">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+          <span>About Project</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>{{ model_status.status }}</span>
+        </div>
+        <div class="sidebar-meta">
+          {{ model_status.architecture }} &middot; {{ model_status.input_size }}
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- 1. MAIN DASHBOARD -->
+      <section id="section-dashboard" class="page-section active" aria-labelledby="heading-dashboard">
+        <div class="hero-card">
+          <div>
+            <div class="section-kicker">System Overview</div>
+            <h1 id="heading-dashboard">Visual Defect Detection System</h1>
+            <p>
+              AI-powered manufacturing quality control using a Convolutional Autoencoder trained on
+              defect-free MVTec AD bottle images to detect surface defects via reconstruction error.
+            </p>
+          </div>
+          <div>
+            <button type="button" class="btn btn-outline-light" data-goto="inspect">
+              Inspect Product Image
+            </button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon kpi-icon-blue" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+            </div>
+            <div class="kpi-label">Total Images Inspected</div>
+            <div id="statTotal" class="kpi-value">{{ stats.total_inspected }}</div>
+            <div class="kpi-sub">Recorded live inspections</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon kpi-icon-green" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+            <div class="kpi-label">Normal Products</div>
+            <div id="statNormal" class="kpi-value normal-text">{{ stats.normal_count }}</div>
+            <div class="kpi-sub">Score &le; {{ "%.6f"|format(model_status.threshold) }}</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon kpi-icon-red" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+            </div>
+            <div class="kpi-label">Defective Products</div>
+            <div id="statDefected" class="kpi-value defect-text">{{ stats.defected_count }}</div>
+            <div class="kpi-sub">Score &gt; {{ "%.6f"|format(model_status.threshold) }}</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon kpi-icon-cyan" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                <path d="M2 17l10 5 10-5" />
+                <path d="M2 12l10 5 10-5" />
+              </svg>
+            </div>
+            <div class="kpi-label">Model Status</div>
+            <div class="kpi-value kpi-value-sm">{{ model_status.status }}</div>
+            <div class="kpi-sub">
+              {{ model_status.architecture }} &middot; {{ model_status.device }} &middot; Thresh {{ "%.4f"|format(model_status.threshold) }}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. IMAGE INSPECTION -->
+      <section id="section-inspect" class="page-section" aria-labelledby="heading-inspect">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Quality Inspection Console</div>
+            <h2 id="heading-inspect" class="section-title">Image Inspection</h2>
+          </div>
+          <p class="section-desc">
+            Upload a product image (PNG, JPG, or JPEG up to 10 MB) to run Autoencoder reconstruction and defect detection.
+          </p>
+        </div>
+
+        <div class="inspect-grid">
+          <div class="surface-white">
+            <h3 class="panel-title">Upload Product Image</h3>
+            <p class="panel-sub">Drag and drop an image or browse from your local device.</p>
+
+            <form action="/analyze" method="POST" enctype="multipart/form-data" id="inspectForm" onsubmit="return false;">
+              <div id="dropzone" class="dropzone">
+                <div class="dropzone-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                </div>
+                <h4>Drag &amp; drop product image here</h4>
+                <p>Supports JPG, JPEG, and PNG &middot; Max 10 MB</p>
+                <button type="button" id="browseBtn" class="btn btn-primary">Browse Image</button>
+                <input id="imageInput" type="file" name="image" accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden />
+              </div>
+            </form>
+
+            <div id="previewBox" class="preview-box hidden">
+              <img id="previewImg" class="preview-thumb" alt="Uploaded image preview" />
+              <div class="preview-info">
+                <div id="previewName" class="preview-name"></div>
+                <div id="previewMeta" class="preview-meta"></div>
+              </div>
+              <button type="button" id="clearBtn" class="btn btn-light-muted">Clear</button>
+            </div>
+
+            <div id="uploadError" class="alert-error {% if not error_message %}hidden{% endif %}">
+              {{ error_message or "" }}
+            </div>
+
+            <div id="loadingBar" class="loading-bar hidden">
+              <div class="spinner"></div>
+              <span>Analyzing image with BottleAutoencoder...</span>
+            </div>
+
+            <div class="action-row">
+              <button type="button" id="inspectBtn" class="btn btn-primary" disabled>
+                Run Defect Inspection
+              </button>
+            </div>
+          </div>
+
+          <div class="surface-navy">
+            <h3 class="panel-title">Prediction Result</h3>
+            <p class="panel-sub-dark">
+              Classification verdict, reconstruction error score, and calibrated threshold.
+            </p>
+
+            <div id="resultEmpty" class="result-empty">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              <strong>No image analyzed yet</strong>
+              <span>Upload an image on the left and click Run Defect Inspection.</span>
+            </div>
+
+            <div id="resultContent" class="hidden">
+              <div id="verdictBanner" class="verdict-banner normal">
+                <div>
+                  <div id="verdictTitle" class="verdict-title">NORMAL</div>
+                  <div id="verdictSub" class="verdict-sub"></div>
+                </div>
+                <button type="button" id="inspectAnotherBtn" class="btn btn-secondary">
+                  Inspect Another Image
+                </button>
+              </div>
+
+              <div class="visual-trio">
+                <div class="visual-item">
+                  <img id="resOrigImg" alt="Uploaded Product Image" />
+                  <span>Uploaded Image</span>
+                </div>
+                <div class="visual-item">
+                  <img id="resReconImg" alt="Autoencoder Reconstruction" />
+                  <span>Reconstruction</span>
+                </div>
+                <div class="visual-item">
+                  <img id="resHeatmapImg" alt="Defect Localization Heatmap" />
+                  <span>Error Heatmap</span>
+                </div>
+              </div>
+
+              <div class="result-metrics">
+                <div class="rmetric">
+                  <div class="rmetric-label">Anomaly Score</div>
+                  <div id="resScore" class="rmetric-val">--</div>
+                </div>
+                <div class="rmetric">
+                  <div class="rmetric-label">Selected Threshold</div>
+                  <div id="resThreshold" class="rmetric-val">--</div>
+                </div>
+                <div class="rmetric">
+                  <div class="rmetric-label">Margin Confidence</div>
+                  <div id="resConfidence" class="rmetric-val">--</div>
+                </div>
+              </div>
+
+              <div class="gauge-wrap">
+                <div class="gauge-labels">
+                  <span id="gaugeScoreText">Score: --</span>
+                  <span id="gaugeThreshText">Threshold: --</span>
+                </div>
+                <div class="gauge-track">
+                  <div id="gaugeThresh" class="gauge-thresh" title="Selected Threshold"></div>
+                  <div id="gaugeMarker" class="gauge-marker" title="Anomaly Score"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. MODEL PERFORMANCE -->
+      <section id="section-performance" class="page-section" aria-labelledby="heading-performance">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Held-Out Test Evaluation (n={{ metrics.get('total_test_images', 83) }})</div>
+            <h2 id="heading-performance" class="section-title">Model Performance</h2>
+          </div>
+          <p class="section-desc">
+            Evaluated on the untouched MVTec Bottle test set using validation threshold {{ "%.6f"|format(metrics.get('threshold', model_status.threshold)) }}.
+          </p>
+        </div>
+
+        {% if metrics %}
+        <div class="perf-metrics-row">
+          <div class="kpi-card">
+            <div class="kpi-label">Accuracy</div>
+            <div class="kpi-value">{{ "%.2f"|format(metrics.accuracy * 100) }}%</div>
+            <div class="kpi-sub">{{ metrics.tn + metrics.tp }} / {{ metrics.total_test_images }} correct</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Precision</div>
+            <div class="kpi-value">{{ "%.2f"|format(metrics.precision * 100) }}%</div>
+            <div class="kpi-sub">Defect positive predictive value</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Recall</div>
+            <div class="kpi-value">{{ "%.2f"|format(metrics.recall * 100) }}%</div>
+            <div class="kpi-sub">True defect detection rate</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">F1-Score</div>
+            <div class="kpi-value">{{ "%.2f"|format(metrics.f1_score * 100) }}%</div>
+            <div class="kpi-sub">Harmonic mean of P &amp; R</div>
+          </div>
+        </div>
+
+        <div class="surface-navy">
+          <h3 class="panel-title">Confusion Matrix</h3>
+          <p class="panel-sub-dark">
+            Actual vs Predicted classification across all {{ metrics.total_test_images }} test bottle images
+          </p>
+          <div class="cm-layout">
+            <div class="cm-grid">
+              <div class="cm-cell cm-good">
+                <div class="cm-num">{{ metrics.tn }}</div>
+                <div class="cm-lbl">True Negative (Normal &rarr; Normal)</div>
+              </div>
+              <div class="cm-cell">
+                <div class="cm-num">{{ metrics.fp }}</div>
+                <div class="cm-lbl">False Positive (Normal &rarr; Defected)</div>
+              </div>
+              <div class="cm-cell">
+                <div class="cm-num">{{ metrics.fn }}</div>
+                <div class="cm-lbl">False Negative (Defected &rarr; Normal)</div>
+              </div>
+              <div class="cm-cell cm-good">
+                <div class="cm-num">{{ metrics.tp }}</div>
+                <div class="cm-lbl">True Positive (Defected &rarr; Defected)</div>
+              </div>
+            </div>
+            <div class="cm-plot">
+              <img src="{{ url_for('static', filename='plots/confusion_matrix.png') }}" alt="Confusion Matrix Heatmap" />
+            </div>
+          </div>
+        </div>
+        {% else %}
+        <div class="surface-navy">
+          <p>Evaluation metrics are unavailable. Run <code>python evaluate_model.py</code> to generate them.</p>
+        </div>
+        {% endif %}
+      </section>
+
+      <!-- 4. MODEL ANALYTICS -->
+      <section id="section-analytics" class="page-section" aria-labelledby="heading-analytics">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Training &amp; Score Diagnostics</div>
+            <h2 id="heading-analytics" class="section-title">Model Analytics</h2>
+          </div>
+          <p class="section-desc">
+            Category-level test breakdown, training vs. validation convergence, and anomaly score separation.
+          </p>
+        </div>
+
+        {% if metrics %}
+        <div class="surface-navy" style="margin-bottom: 1.5rem;">
+          <h3 class="panel-title" style="margin-bottom: 0.85rem;">Per-Category Test Breakdown</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Ground Truth</th>
+                  <th>Images</th>
+                  <th>Correct</th>
+                  <th>Accuracy</th>
+                  <th>Mean Score</th>
+                  <th>Score Range</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for cat, cat_stats in metrics.per_category.items() %}
+                <tr>
+                  <td><strong>{{ cat }}</strong></td>
+                  <td>
+                    <span class="badge {{ 'badge-normal' if cat_stats.true_class == 'NORMAL' else 'badge-defected' }}">
+                      {{ cat_stats.true_class }}
+                    </span>
+                  </td>
+                  <td>{{ cat_stats.count }}</td>
+                  <td>{{ cat_stats.correct }}</td>
+                  <td>{{ "%.2f"|format(cat_stats.accuracy * 100) }}%</td>
+                  <td>{{ "%.4f"|format(cat_stats.mean_score) }}</td>
+                  <td>[{{ "%.4f"|format(cat_stats.min_score) }}, {{ "%.4f"|format(cat_stats.max_score) }}]</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h4 class="chart-title">Training and Validation Loss Graph</h4>
+            <img src="{{ url_for('static', filename='plots/training_loss.png') }}" alt="Training and Validation Loss Graph" />
+          </div>
+          <div class="chart-card">
+            <h4 class="chart-title">Normal vs Defective Anomaly Score Distribution</h4>
+            <img src="{{ url_for('static', filename='plots/score_distribution.png') }}" alt="Normal vs Defective Anomaly Score Distribution Graph" />
+          </div>
+        </div>
+        {% else %}
+        <div class="surface-navy">
+          <p>Analytics charts are unavailable. Run <code>python evaluate_model.py</code> to generate them.</p>
+        </div>
+        {% endif %}
+      </section>
+
+      <!-- 5. ABOUT PROJECT -->
+      <section id="section-about" class="page-section" aria-labelledby="heading-about">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Project Documentation</div>
+            <h2 id="heading-about" class="section-title">About Project</h2>
+          </div>
+          <p class="section-desc">
+            Architecture, dataset design, methodology, and industrial deployment context.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <h3>Project Objectives</h3>
+            <ul>
+              <li>Build an automated, unsupervised visual inspection system trained solely on defect-free samples.</li>
+              <li>Detect structural cracks, breakages, and contamination using reconstruction error.</li>
+              <li>Calibrate decision thresholds cleanly on validation data without test leakage.</li>
+              <li>Deliver an operator-ready web dashboard for real-time product inspection.</li>
+            </ul>
+          </div>
+
+          <div class="about-card">
+            <h3>Problem Statement</h3>
+            <p>
+              Manual inspection on high-speed production lines suffers from operator fatigue,
+              inconsistency, and low throughput. Because manufacturing defects are rare and
+              unpredictable in shape, supervised classifiers struggle when unseen defect types appear.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <h3>Proposed Methodology</h3>
+            <p>
+              A Convolutional Autoencoder (<code>BottleAutoencoder</code>) with BatchNorm, LeakyReLU,
+              an <code>8&times;8&times;16</code> bottleneck, and bilinear upsampling learns to reconstruct
+              normal bottles using combined MSE, L1, and Structural Dissimilarity (<code>1 &minus; SSIM</code>) loss.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <h3>Dataset Information</h3>
+            <ul>
+              <li><strong>Benchmark:</strong> MVTec Anomaly Detection &ndash; Bottle category.</li>
+              <li><strong>Train / Val Split:</strong> 209 normal images split 80/20 (167 augmented train, 42 clean validation).</li>
+              <li><strong>Test Split:</strong> 83 untouched images across <code>good</code> (20), <code>broken_large</code> (20), <code>broken_small</code> (22), and <code>contamination</code> (21).</li>
+            </ul>
+          </div>
+
+          <div class="about-card">
+            <h3>Anomaly Detection Process</h3>
+            <ul>
+              <li>1. Convert uploaded image to RGB, resize to <code>128&times;128</code>, normalize to <code>[0, 1]</code>.</li>
+              <li>2. Generate Autoencoder reconstruction and compute smoothed <code>DSSIM + MSE</code> error map.</li>
+              <li>3. Compare peak anomaly score against the 95th-percentile validation threshold to output <strong>NORMAL</strong> or <strong>DEFECTED</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="about-card">
+            <h3>Applications in Manufacturing Quality Control</h3>
+            <ul>
+              <li>Automated glass bottle rim, body, and contamination inspection on bottling lines.</li>
+              <li>Pharmaceutical vial sealing and foreign-particle screening.</li>
+              <li>Surface defect monitoring for metal components, PCBs, and precision packaging.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  {% if initial_result %}
+  <script>
+    window.__INITIAL_RESULT__ = {{ initial_result | tojson }};
+  </script>
+  {% endif %}
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
